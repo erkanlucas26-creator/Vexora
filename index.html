@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEXORA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f3ff;color:#222}
+header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #ddd}
+.logo{font-size:27px;font-weight:900;color:#7546e8}
+nav a{margin-left:18px;text-decoration:none;color:#555;font-weight:bold}
+main{max-width:650px;margin:35px auto;padding:0 15px}
+.card{background:white;border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:0 4px 15px #ddd}
+.story{display:flex;gap:15px;overflow:auto}
+.circle{min-width:58px;height:58px;border-radius:50%;background:linear-gradient(45deg,#8c42ed,#ed62a7);display:grid;place-items:center;color:white;font-weight:bold}
+textarea{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;resize:vertical}
+button{background:#7546e8;color:white;border:0;padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:bold}
+.post{margin-top:15px}
+.muted{color:#888;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">VEXORA</div>
+<nav><a href="#">Ana Sayfa</a><a href="#">Keşfet</a><a href="#">Profil</a></nav>
+</header>
+<main>
+<div class="card">
+<h3>Hikâyeler</h3>
+<div class="story">
+<div class="circle">+</div>
+<div class="circle">VX</div>
+<div class="circle">VX</div>
+<div class="circle">VX</div>
+<div class="circle">VX</div>
+</div>
+</div>
+<div class="card">
+<h3>Ne düşünüyorsun?</h3>
+<textarea id="content" rows="3" placeholder="Bir şeyler paylaş..."></textarea>
+<br><br>
+<button onclick="share()">Paylaş</button>
+</div>
+<div id="posts">
+<div class="card">
+<strong>VEXORA</strong>
+<p>🎉 VEXORA'ya hoş geldin!</p>
+<div class="muted">İlk paylaşımımız burada.</div>
+</div>
+</div>
+</main>
+<script>
+function share(){
+const input=document.getElementById('content');
+if(!input.value.trim())return;
+const post=document.createElement('div');
+post.className='card post';
+post.innerHTML='<strong>Sen</strong><p></p><div class="muted">Şimdi</div>';
+post.querySelector('p').textContent=input.value;
+document.getElementById('posts').prepend(post);
+input.value='';
+}
+</script>
+</body>
+</html>
